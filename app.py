@@ -495,6 +495,7 @@ def index():
         )
         db= get_db()
         cursor = db.cursor()
+        cursor.execute(f"""
     # ========================================================
     # WEEK 3 UPDATE
     #
@@ -511,7 +512,7 @@ def index():
             screenshots.image_url,
             screenshots.created_at,
             COALESCE(screenshots.view, 0) AS views,
-            users.usernames,
+            users.username,
 
             (
                 SELECT COUNT(*)
@@ -554,6 +555,7 @@ def index():
             ON screenshots.user_id = users.id
 
         ORDER BY {order_by}
+        """)
     
 
     screenshots = cursor.fetchall()
