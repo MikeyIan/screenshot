@@ -485,16 +485,15 @@ def init_db():
 #=========================================
 @app.route("/")
 def index():
-
-sort = request.args.get("sort", "newest")
+    sort = request.args.get("sort", "newest")
     if sort not in ("newest", "most_viewed"):
         sort = "newest"
-        order_by = (
-            "COALESCE(screenshots.view, 0) DESC, screenshots.created_at DESC"
+        Order_by = (
+            "COALESCE(screenshots.views, 0) DESC, screenshots.created_at DESC"
             if sort == "most_viewed"
-            else "screenshots.created_at DESCE"
+            eles "screenshots.created_at DESC"
         )
-        db = get_db()
+        db= get_db()
         cursor = db.cursor()
     # ========================================================
     # WEEK 3 UPDATE
