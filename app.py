@@ -479,19 +479,30 @@ def init_db():
 # HOME PAGE / GALLERY
 # ============================================================
 
+
+#==========================================
+# gallery sorting update
+#=========================================
 @app.route("/")
-def index():
+def index ():
 
-    db = get_db()
-    cursor = db.cursor()
-
+sort = request.args.get("sort", "newest")
+    if sort not in ("newest", "most_viewed"):
+        sort = "newest"
+        order_by = (
+            "COALESCE(screenshots.view, 0) DESC, screenshots.created_at DESC"
+            if sort == "most_viewed"
+            else "screenshots.created_at DESCE"
+        )
+        db = get_db()
+        cursor = db.cursor()
     # ========================================================
     # WEEK 3 UPDATE
     #
     # Load screenshots plus reaction totals.
     # ========================================================
 
-    cursor.execute("""
+    ccursor.execute(f"""
         SELECT
             screenshots.id,
             screenshots.user_id,
@@ -500,7 +511,8 @@ def index():
             screenshots.filename,
             screenshots.image_url,
             screenshots.created_at,
-            users.username,
+            COALESCE(screenshots.view, 0) AS views,
+            users.usernames,
 
             (
                 SELECT COUNT(*)
@@ -542,7 +554,7 @@ def index():
         JOIN users
             ON screenshots.user_id = users.id
 
-        ORDER BY screenshots.created_at DESC
+        ORDER BY {order_by}
     """)
 
     screenshots = cursor.fetchall()
@@ -659,6 +671,7 @@ def index():
         "index.html",
 
         screenshots=screenshots,
+        sort=sort,
 
         # WEEK 3
         user_reactions=user_reactions,
