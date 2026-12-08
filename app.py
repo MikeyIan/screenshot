@@ -484,7 +484,7 @@ def init_db():
 # gallery sorting update
 #=========================================
 @app.route("/")
-def index ():
+def index():
 
 sort = request.args.get("sort", "newest")
     if sort not in ("newest", "most_viewed"):
