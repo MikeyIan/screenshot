@@ -491,7 +491,7 @@ def index():
         Order_by = (
             "COALESCE(screenshots.views, 0) DESC, screenshots.created_at DESC"
             if sort == "most_viewed"
-            eles "screenshots.created_at DESC"
+            else "screenshots.created_at DESC"
         )
         db= get_db()
         cursor = db.cursor()
