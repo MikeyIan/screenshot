@@ -554,7 +554,7 @@ def index():
             ON screenshots.user_id = users.id
 
         ORDER BY {order_by}
-    """)
+    
 
     screenshots = cursor.fetchall()
 
