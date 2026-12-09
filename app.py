@@ -483,26 +483,28 @@ def init_db():
 #==========================================
 # gallery sorting update
 #=========================================
+# ==========================================
+# GALLERY SORTING UPDATE
+# ==========================================
+
 @app.route("/")
 def index():
+
     sort = request.args.get("sort", "newest")
+
     if sort not in ("newest", "most_viewed"):
         sort = "newest"
-        Order_by = (
-            "COALESCE(screenshots.views, 0) DESC, screenshots.created_at DESC"
-            if sort == "most_viewed"
-            else "screenshots.created_at DESC"
-        )
-        db= get_db()
-        cursor = db.cursor()
-        cursor.execute(f"""
-    # ========================================================
-    # WEEK 3 UPDATE
-    #
-    # Load screenshots plus reaction totals.
-    # ========================================================
 
-    ccursor.execute(f"""
+    order_by = (
+        "COALESCE(screenshots.views, 0) DESC, screenshots.created_at DESC"
+        if sort == "most_viewed"
+        else "screenshots.created_at DESC"
+    )
+
+    db = get_db()
+    cursor = db.cursor()
+
+    cursor.execute(f"""
         SELECT
             screenshots.id,
             screenshots.user_id,
@@ -511,42 +513,34 @@ def index():
             screenshots.filename,
             screenshots.image_url,
             screenshots.created_at,
-            COALESCE(screenshots.view, 0) AS views,
+            COALESCE(screenshots.views, 0) AS views,
             users.username,
 
             (
                 SELECT COUNT(*)
                 FROM reactions
-                WHERE
-                    reactions.screenshot_id =
-                    screenshots.id
+                WHERE reactions.screenshot_id = screenshots.id
                 AND reactions.reaction_type = 'like'
             ) AS like_count,
 
             (
                 SELECT COUNT(*)
                 FROM reactions
-                WHERE
-                    reactions.screenshot_id =
-                    screenshots.id
+                WHERE reactions.screenshot_id = screenshots.id
                 AND reactions.reaction_type = 'cry'
             ) AS cry_count,
 
             (
                 SELECT COUNT(*)
                 FROM reactions
-                WHERE
-                    reactions.screenshot_id =
-                    screenshots.id
+                WHERE reactions.screenshot_id = screenshots.id
                 AND reactions.reaction_type = 'smile'
             ) AS smile_count,
 
             (
                 SELECT COUNT(*)
                 FROM comments
-                WHERE
-                    comments.screenshot_id =
-                    screenshots.id
+                WHERE comments.screenshot_id = screenshots.id
             ) AS comment_count
 
         FROM screenshots
@@ -555,8 +549,7 @@ def index():
             ON screenshots.user_id = users.id
 
         ORDER BY {order_by}
-        """)
-    
+    """)
 
     screenshots = cursor.fetchall()
 
