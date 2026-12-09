@@ -171,27 +171,34 @@
 
     </div>
 
+<!-- GALLERY SORTING UPDATE -->
 
-   <from method="get"
-        action="{{ url_for('index') }}#gallery">
-        <label for="gallery-sort">
-             sort by:
-        </label>
-        <select id="gallery-sort" name="sort">
-             <option value="newest"
-                  {% if sort == 'newest' %}
-                  select
-                  {% endif %}>
-                  Newest First
-             </option>option>
-             <option value="most_viewed"
-                  {% if sort == 'most_viewed' %}
-                  selected
-                  {%endif %}>
-                  Most Viewed
-             </option>
-        </select>
-        
+<form method="get"
+      action="{{ url_for('index') }}#gallery">
+
+    <label for="gallery-sort">
+        Sort by:
+    </label>
+
+    <select id="gallery-sort"
+            name="sort"
+            onchange="this.form.submit()">
+
+        <option value="newest"
+            {% if sort == 'newest' %}selected{% endif %}>
+            Newest First
+        </option>
+
+        <option value="most_viewed"
+            {% if sort == 'most_viewed' %}selected{% endif %}>
+            Most Viewed
+        </option>
+
+    </select>
+
+</form>
+
+
 
             {% for screenshot in screenshots %}
 
