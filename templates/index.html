@@ -200,7 +200,9 @@
 
 
 
-            {% for screenshot in screenshots %}
+            {% if screenshots %}
+     <div class+"gallery-grid">
+          {% for screenshot in screenshots %}
 
                 <article class="screenshot-card">
 
@@ -266,7 +268,7 @@
                             {{ screenshot.title }}
                         </h3>
 <p class="uploaeded-by">
-     {{ screenshot.views }}
+     {{ screenshot.views }} | default(0, true) }}
      View{% if screenshot.view !=1 %}s{% endif %}
 </p>
 
